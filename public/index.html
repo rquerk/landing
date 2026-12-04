@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two arena shooters</title>
+  <meta name="description" content="Scrap Siege and DeadGrid: two small top-down arena shooters that run in the browser.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #14171c;
+      --line: #252a32;
+      --text: #e6e8eb;
+      --muted: #9aa3ad;
+      --scrap: #ffc857;
+      --dead: #2bb3a8;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0 auto; max-width: 1120px; padding: 48px 24px 32px;
+      color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header { margin-bottom: 40px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); letter-spacing: 0.02em; }
+    header p { margin: 0; color: var(--muted); max-width: 680px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    article {
+      display: flex; flex-direction: column; background: var(--panel);
+      border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px;
+      overflow: hidden;
+    }
+    article.scrap { --accent: var(--scrap); }
+    article.dead { --accent: var(--dead); }
+    article img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+      border-bottom: 1px solid var(--line); }
+    .body { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 26px; flex: 1; }
+    h2 { margin: 0; font-size: 28px; color: var(--accent); letter-spacing: 0.04em; }
+    .tagline { margin: -8px 0 0; color: var(--muted); }
+    .best {
+      margin: 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+      background: rgba(255, 255, 255, 0.04); border-radius: 0 6px 6px 0;
+    }
+    .best strong { color: var(--accent); }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 2px 0; }
+    kbd {
+      font: 13px ui-monospace, monospace; padding: 1px 5px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; background: #1b1f25;
+    }
+    .play {
+      align-self: flex-start; margin-top: auto; padding: 12px 26px; border-radius: 6px;
+      background: var(--accent); color: #0b0d10; font-weight: 700; text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .play:hover, .play:focus-visible { filter: brightness(1.12); }
+    footer { margin-top: 44px; color: var(--muted); font-size: 14px; }
+    footer p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Two arena shooters</h1>
+    <p>Two small top-down shooters that run right in your desktop browser, nothing to install.
+      One is made for the couch, the other for playing online with a friend.</p>
+  </header>
+
+  <main class="games">
+    <article class="scrap">
+      <img src="img/scrap-siege.png" alt="Scrap Siege: two survivors fighting robots in a factory hall"
+        width="1280" height="800">
+      <div class="body">
+        <h2>SCRAP SIEGE</h2>
+        <p class="tagline">Humans against a robot uprising.</p>
+        <p>One or two survivors hold a factory, wave after wave. Between waves each survivor picks an
+          upgrade at the Workbench, and every fifth wave a Juggernaut boss shows up. If one of you
+          goes down, the other has a few seconds to get over there and revive them.</p>
+        <p class="best"><strong>Best played:</strong> with gamepads, two players side by side on one
+          screen (couch co-op).</p>
+        <ul>
+          <li>Gamepad: left stick moves, right stick aims and fires. Press any button once so the
+            browser detects it.</li>
+          <li>Keyboard works too, also for two on one keyboard. The menu shows the keys.</li>
+        </ul>
+        <a class="play" href="https://scrap-siege.javaseeme.workers.dev/">PLAY</a>
+      </div>
+    </article>
+
+    <article class="dead">
+      <img src="img/deadgrid.png" alt="DeadGrid: a survivor surrounded by zombies between red barrels"
+        width="960" height="720">
+      <div class="body">
+        <h2>DEADGRID</h2>
+        <p class="tagline">Zombie survival on the grid.</p>
+        <p>The undead keep coming, faster and in bigger hordes every level. Chain kills to raise your
+          combo and unlock new weapons, from shotguns and barrels to rockets and the railgun.</p>
+        <p class="best"><strong>Best played:</strong> online co-op with a friend, each on their own
+          computer. Create a room, send the link, both press Ready.</p>
+        <ul>
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, mouse aims, left click fires,
+            <kbd>1</kbd>–<kbd>0</kbd> or the mouse wheel switch weapons, <kbd>P</kbd> pauses.</li>
+          <li>Also has solo play and a two-player Deathmatch.</li>
+        </ul>
+        <a class="play" href="https://deadgrid.javaseeme.workers.dev/">PLAY</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Both games are inspired by the classic Flash game <em>Boxhead</em>. All art and sound is
+      generated in code; no assets from the original are used.</p>
+    <p>DeadGrid was written by a friend, Scrap Siege by me. Desktop browsers only for now (no
+      touch controls). No cookies, no tracking.</p>
+  </footer>
+</body>
+</html>

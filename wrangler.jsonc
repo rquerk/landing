@@ -1,0 +1,10 @@
+// Cloudflare Worker that only serves the static files in public/ (no server code).
+// Deploy from this folder: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "games",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
